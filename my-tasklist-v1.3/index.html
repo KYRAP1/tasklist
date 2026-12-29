@@ -179,6 +179,13 @@ textarea{width:100%;padding:.75rem;border:1px solid var(--line);border-radius:.6
 #lp{left:.5rem}
 #ln{right:.5rem}
 #lc{position:absolute;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));color:#fff}
+#plus{font-size:0;padding:0}
+#plus::before,#plus::after{content:"";position:absolute;left:50%;top:50%;width:1.35rem;height:3px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%)}
+#plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+@media(min-width:900px){
+  #dlg:not([hidden]){position:fixed;z-index:18;top:50%;left:50%;transform:translate(-50%,-50%);width:min(44rem,92vw);max-height:90vh;overflow-y:auto;margin:0;box-shadow:0 0 0 100vmax #000a}
+  body:has(#dlg:not([hidden])) main>*:not(#dlg):not(#ask):not(#undo),body:has(#dlg:not([hidden])) :is(#plus,#hist){pointer-events:none}
+}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#171816"><link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -186,7 +193,7 @@ textarea{width:100%;padding:.75rem;border:1px solid var(--line);border-radius:.6
 <script src="firebase-config.js"></script>
 <script src="sync.js"></script>
 </head><body><main>
-<header style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem"><h1 style="margin:0">My Tasklist <small style="font-size:.9rem;font-weight:400">v1.3</small></h1><div style="display:flex;gap:.5rem;flex:none"><button id="cv" type="button" aria-label="Calendar page" style="background:var(--card);color:var(--ink);border:1px solid var(--line);width:2.8rem;height:2.8rem;flex:none;font-size:1.2rem;margin-left:auto">📅</button><button id="gear" type="button" aria-label="Category settings" aria-expanded="false" style="background:var(--card);color:var(--ink);border:1px solid var(--line);width:2.8rem;height:2.8rem;flex:none;font-size:1.3rem">⚙</button></div></header>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem"><h1 style="margin:0">My Tasklist <small style="font-size:.9rem;font-weight:400">v1.4</small></h1><div style="display:flex;gap:.5rem;flex:none"><button id="cv" type="button" aria-label="Calendar page" style="background:var(--card);color:var(--ink);border:1px solid var(--line);width:2.8rem;height:2.8rem;flex:none;font-size:1.2rem;margin-left:auto">📅</button><button id="gear" type="button" aria-label="Category settings" aria-expanded="false" style="background:var(--card);color:var(--ink);border:1px solid var(--line);width:2.8rem;height:2.8rem;flex:none;font-size:1.3rem">⚙</button></div></header>
 <p id="hn" hidden></p>
 <button id="clr" type="button" hidden style="background:var(--card);color:var(--ink);border:1px solid var(--line);padding:.6rem 1rem;margin-bottom:1rem">Clear history</button>
 <div id="dlg" hidden><form id="f">
