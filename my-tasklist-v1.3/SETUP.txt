@@ -1,4 +1,4 @@
-My Tasklist v1.4 - setup (one time)
+My Tasklist v1.5 - setup (one time)
 1. Firebase console: open your project (your money manager one works).
 2. Project settings > Your apps > Web app: copy apiKey, authDomain, projectId, appId into firebase-config.js.
 3. Authentication > Sign-in method: turn on Email/Password. Then Users > Add user.
